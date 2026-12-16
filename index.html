@@ -1,275 +1,426 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
-   <head>
-      <!--Metas tags-->
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta http-equiv="X-UA-compatible" content="ie=edge">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-language" content="pt-BR">
 
-      <meta name="author" content="Adelmo Menezes">
-      <meta name="description" content="Sou apaixonado por programação e tecnologia, gosto de desevolver para websites!">
-      <meta name="keywords"
-         content="sites, web, desenvolvimento, programador, Adelmo, Adelmo Menezes, Menezes, front-end, back-end">
-      <meta http-equiv="content-language" content="pt-br">
-      <meta name="copyright" content="© 2020 Adelmo Menezes">
-      <meta http-equiv="refresh" content="600">
+    <meta name="author" content="Adelmo Menezes">
+    <meta name="description"
+      content="Adelmo Menezes — Desenvolvedor Full-Stack Sênior. Desde 2020 na ConnectLab, responsável por arquitetura, infraestrutura e desenvolvimento de sistemas críticos para cartórios.">
+    <meta name="keywords"
+      content="Adelmo Menezes, desenvolvedor full-stack, Node.js, TypeScript, ReactJS, Angular, MongoDB, PostgreSQL, Docker, arquitetura de software">
+    <meta name="copyright" content="© 2026 Adelmo Menezes">
 
-      <!-- Bootstrap CSS -->
-      <!-- CSS only -->
-      <link rel="preconnect" href="https://fonts.gstatic.com">
-      <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-         rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-      <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/style.css">
 
-      <script defer src="https://kit.fontawesome.com/30f83f736b.js" crossorigin="anonymous"></script>
+    <script defer src="https://kit.fontawesome.com/30f83f736b.js" crossorigin="anonymous"></script>
 
-      <title>Portfólio | Adelmo Menezes - Desenvolvedor Front-end e Back-end</title>
+    <title>Adelmo Menezes | Desenvolvedor Full-Stack Sênior</title>
+  </head>
 
-   </head>
+  <body>
+    <!-- Aplica o tema salvo antes da renderização, evitando "piscar" o tema claro -->
+    <script>
+      if (localStorage.getItem('dark-mode') === 'dark') document.body.classList.add('dark');
+    </script>
 
-   <body>
+    <!-- Header -->
+    <header>
+      <a href="#inicio" class="logo">Adelmo Menezes</a>
+      <button class="btn-menu" aria-label="Abrir menu"><i class="fa fa-bars"></i></button>
 
-      <!--Header-->
-      <header>
-         <a href="#">
-            <h1 class="logo">Adelmo Menezes</h1>
-         </a>
-         <div class="btn-menu"><i class="fa fa-bars"></i></div>
-         <!--Menu-->
-         <nav class="menu">
-            <a class="btn-close"><i class="fa fa-close"></i></a>
-            <ul>
-               <li><a href="#sobre">Sobre mim</a></li>
-               <li><a href="#projetos">Projetos</a></li>
-               <li><a href="#meusConhecimentos">Experiências</a></li>
-               <!--Dark Mode-->
-               <li class="da">
-                  <button class="dark-button"><i class="fa fa-moon-o"></i> </button>
-               </li>
-               <li class="da">
-                  <button class="light-button" hidden="hidden"><i class="fa fa-sun-o"></i></button>
-               </li>
-            </ul>
-         </nav>
-      </header>
+      <nav class="menu">
+        <button class="btn-close" aria-label="Fechar menu"><i class="fa fa-close"></i></button>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#arquitetura">Arquitetura</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li class="theme">
+            <button class="dark-button" aria-label="Ativar modo escuro"><i class="fa fa-moon-o"></i></button>
+            <button class="light-button" aria-label="Ativar modo claro"><i class="fa fa-sun-o"></i></button>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-      <main>
-         <section id="apresentacaoPortfolio">
-            <article id="apresentacaoTexto">
-               <h2>
-                  <span class="daley-3"> Olá, eu sou o,</span>
-                  <br>
-                  <span id="nome">Adelmo Menezes</span>
-                  <br>
-                  <span class="msg-init daley-3 maquina-escrever">Desenvolvedor Front-end e Software
-                     Developer.</span></span>
-            </h2>
-            <a class="daley-1" href="https://api.whatsapp.com/send?phone=71983449654" target="_blank"
-               style="background-color: #32b132;">
-               <i style="font-size: 22px" class="fa fa-whatsapp"></i>&nbsp;Meu WhatsApp
+    <main>
+      <!-- 1. Hero -->
+      <section id="inicio" class="hero">
+        <div class="hero-texto">
+          <p class="hero-saudacao reveal">Olá, eu sou</p>
+          <h1 class="hero-nome reveal">Adelmo Menezes</h1>
+          <p class="hero-cargo maquina-escrever">Desenvolvedor Full-Stack Sênior</p>
+          <p class="hero-resumo reveal">
+            Desenvolvimento de software desde 2019. Na ConnectLab desde 2020, sou responsável por decisões de
+            arquitetura, infraestrutura e desenvolvimento de sistemas críticos para cartórios.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn" href="#experiencia">Ver experiência</a>
+            <a class="btn btn-outline" href="#contato">Contato</a>
+          </div>
+        </div>
+        <div class="hero-imagem reveal">
+          <img src="static/img/pc.svg" alt="Ilustração de um monitor, teclado e mão">
+        </div>
+      </section>
+
+      <!-- 2. Sobre mim -->
+      <section id="sobre" class="section section-alt">
+        <div class="container sobre">
+          <div class="sobre-foto reveal">
+            <img src="static/img/adelmo.png" alt="Foto de Adelmo Menezes">
+          </div>
+          <div class="sobre-texto">
+            <h2 class="section-titulo">Sobre mim</h2>
+            <p class="reveal">
+              Meu nome é Adelmo Menezes, nasci em 1995 em São Francisco do Conde, Bahia. Atuo no desenvolvimento
+              de software desde 2019, com passagem pela startup QuickUp e, desde 2020, na ConnectLab — onde hoje
+              sou responsável por decisões técnicas de arquitetura, infraestrutura e desenvolvimento.
+            </p>
+            <p class="reveal">
+              Minha especialização está em sistemas críticos para cartórios. Nessa área, participei
+              ativamente da construção da arquitetura que sustenta a operação, incluindo provisionamento de VPS,
+              containerização de serviços com Docker, configuração de ambientes e definição de padrões de
+              segurança.
+            </p>
+            <p class="reveal">
+              Desde 2026, incorporo o Claude (Anthropic) ao meu fluxo de trabalho, com foco em produtividade e
+              qualidade de código — incluindo a criação de regras e guardrails para uso seguro de IA pela equipe.
+            </p>
+            <div class="links-sociais reveal">
+              <a class="btn" href="https://www.linkedin.com/in/adelmomenezes/" target="_blank" rel="noopener noreferrer"><i
+                  class="fa fa-linkedin"></i>&nbsp;LinkedIn</a>
+              <a class="btn" href="https://github.com/adelmomenezes123" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"></i>&nbsp;GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Experiência Profissional -->
+      <section id="experiencia" class="section">
+        <div class="container">
+          <h2 class="section-titulo">Experiência Profissional</h2>
+
+          <ol class="timeline">
+            <li class="timeline-item reveal">
+              <div class="timeline-cabecalho">
+                <h3>ConnectLab</h3>
+                <span class="timeline-periodo">2020 – Atualmente</span>
+              </div>
+              <p class="timeline-cargo">Responsável Técnico / Desenvolvedor Full-Stack</p>
+              <p class="timeline-detalhe">Efetivo desde 2022 · Estágio de 2020 a jan/2022</p>
+              <p class="timeline-nota">
+                Cargo em carteira: Analista de Sistema Júnior — atuação real em nível de responsável técnico,
+                com decisões de arquitetura e infraestrutura.
+              </p>
+              <ul>
+                <li>Responsável por decisões de arquitetura, infraestrutura e desenvolvimento.</li>
+                <li>Provisionamento de VPS, criação de containers (Docker) e configuração de ambientes de
+                  desenvolvimento, homologação e produção.</li>
+                <li>Atuação em sistemas críticos para cartórios.</li>
+                <li>Definição de padrões de segurança e de regras para uso de IA pela equipe (guardrails).</li>
+              </ul>
+              <ul class="chips">
+                <li>Node.js</li>
+                <li>TypeScript</li>
+                <li>MongoDB</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+                <li>Claude (IA)</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item reveal">
+              <div class="timeline-cabecalho">
+                <h3>QuickUp</h3>
+                <span class="timeline-periodo">2019 (8 meses)</span>
+              </div>
+              <p class="timeline-cargo">Estagiário em Desenvolvimento</p>
+              <ul>
+                <li>Desenvolvimento com Angular, Node.js e Ionic 3.</li>
+                <li>Participação em projetos de aplicações web e mobile.</li>
+              </ul>
+              <ul class="chips">
+                <li>Angular</li>
+                <li>Node.js</li>
+                <li>Ionic 3</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item reveal">
+              <div class="timeline-cabecalho">
+                <h3>H. Olhos Bahia</h3>
+                <span class="timeline-periodo">03/2019 – 06/2019</span>
+              </div>
+              <p class="timeline-cargo">Estagiário em Suporte de TI</p>
+              <ul>
+                <li>Suporte no setor de TI, em banco de dados e no sistema SMART.</li>
+                <li>Elaboração de relatórios; configuração e instalação de impressoras.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item reveal">
+              <div class="timeline-cabecalho">
+                <h3>Secretaria de Cultura de São Francisco do Conde</h3>
+                <span class="timeline-periodo">04/2017 – 08/2018</span>
+              </div>
+              <p class="timeline-cargo">Assistente II <span class="tag-neutra">fora de TI</span></p>
+              <ul>
+                <li>Atividades administrativas: fichas de inscrição, cadastramento e mapeamento de grupos
+                  culturais.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. Arquitetura & Infraestrutura -->
+      <section id="arquitetura" class="section section-alt">
+        <div class="container">
+          <h2 class="section-titulo">Arquitetura &amp; Infraestrutura</h2>
+          <p class="section-subtitulo">O que faço hoje na ConnectLab, além do desenvolvimento.</p>
+
+          <div class="grid-2">
+            <article class="card reveal">
+              <h3><i class="fa fa-server"></i>&nbsp;Sistemas para cartórios</h3>
+              <ul class="lista">
+                <li>Participação ativa na construção da arquitetura de sistema crítico do setor cartorário.</li>
+                <li>Provisionamento e gestão de VPS.</li>
+                <li>Containerização de serviços com Docker.</li>
+                <li>Configuração de ambientes de desenvolvimento, homologação e produção.</li>
+                <li>Definição de padrões de segurança e isolamento de serviços.</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3><i class="fa fa-shield"></i>&nbsp;IA aplicada com segurança</h3>
+              <ul class="lista">
+                <li>Adoção do Claude (Anthropic) no fluxo de desenvolvimento a partir de 2026.</li>
+                <li>Criação de regras e guardrails para uso seguro de IA pela equipe, evitando que mudanças
+                  assistidas por IA quebrem sistemas em produção.</li>
+                <li>Uso de IA como apoio no desenvolvimento e na produtividade do time.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Stack Técnico -->
+      <section id="stack" class="section">
+        <div class="container">
+          <h2 class="section-titulo">Stack Técnico</h2>
+
+          <div class="grid-3">
+            <article class="card reveal">
+              <h3>Backend</h3>
+              <ul class="chips">
+                <li>Node.js</li>
+                <li>TypeScript</li>
+                <li>JavaScript</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3>Frontend</h3>
+              <ul class="chips">
+                <li>ReactJS</li>
+                <li>Angular</li>
+                <li>Ionic 3</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>SASS</li>
+                <li>Bootstrap</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3>Dados</h3>
+              <ul class="chips">
+                <li>MongoDB</li>
+                <li>PostgreSQL</li>
+                <li>SQL</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3>Infraestrutura</h3>
+              <ul class="chips">
+                <li>Docker</li>
+                <li>VPS</li>
+                <li>Git</li>
+                <li>GitLab</li>
+                <li>Configuração de ambientes</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3>IA &amp; Automação</h3>
+              <ul class="chips">
+                <li>Claude (Anthropic)</li>
+                <li>Guardrails para uso de IA</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3>Metodologias</h3>
+              <ul class="chips">
+                <li>SCRUM</li>
+                <li>Levantamento de requisitos</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Projetos -->
+      <section id="projetos" class="section section-alt">
+        <div class="container">
+          <h2 class="section-titulo">Projetos</h2>
+
+          <h3 class="subsecao-titulo">Profissionais</h3>
+          <p class="section-subtitulo">
+            Sistemas proprietários da ConnectLab: código, telas e clientes não podem ser divulgados.
+          </p>
+          <div class="grid-2">
+            <article class="card reveal">
+              <h3><i class="fa fa-balance-scale"></i>&nbsp;Sistemas para cartórios</h3>
+              <p>Sistemas críticos para a operação de cartórios. Atuação em arquitetura, infraestrutura e
+                desenvolvimento.</p>
+              <ul class="chips">
+                <li>Node.js</li>
+                <li>TypeScript</li>
+                <li>MongoDB</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="subsecao-titulo">Estudos</h3>
+          <div id="lista-estudos" class="grid-projetos"></div>
+
+          <h3 class="subsecao-titulo">Estudos iniciais</h3>
+          <ul id="lista-estudos-iniciais" class="lista-compacta"></ul>
+        </div>
+
+        <!-- Modelo de card usado por projeto.js -->
+        <template id="template-projeto">
+          <article class="projeto reveal">
+            <img class="projeto-foto" alt="">
+            <div class="projeto-corpo">
+              <h4 class="projeto-titulo"></h4>
+              <p class="projeto-descricao"></p>
+              <p class="projeto-nota"></p>
+              <div class="projeto-techs"></div>
+              <div class="projeto-botoes">
+                <a class="btn btn-sm projeto-github" target="_blank" rel="noopener noreferrer">
+                  <i class="fa fa-github"></i>&nbsp;GitHub
+                </a>
+                <a class="btn btn-sm btn-outline projeto-link" target="_blank" rel="noopener noreferrer">
+                  <i class="fa fa-link"></i>&nbsp;Website
+                </a>
+              </div>
+            </div>
+          </article>
+        </template>
+      </section>
+
+      <!-- 7. Formação & Certificações -->
+      <section id="formacao" class="section">
+        <div class="container">
+          <h2 class="section-titulo">Formação &amp; Certificações</h2>
+
+          <h3 class="subsecao-titulo">Destaque — Full Cycle</h3>
+          <p class="section-subtitulo">Módulos do Curso Full Cycle 4.0, com foco em containers, Docker e APIs REST.</p>
+          <div class="grid-certificados">
+            <a class="certificado reveal" href="static/img/certificados/rest-e-niveis-de-maturidade-na-pratica-fullcycle.pdf" target="_blank"
+              rel="noopener noreferrer">
+              <span class="certificado-emissor">Full Cycle</span>
+              <strong>REST e Níveis de Maturidade na prática</strong>
+              <span class="certificado-meta">30h · concluído em mar/2026</span>
             </a>
-         </article>
+            <a class="certificado reveal" href="static/img/certificados/containers-fullcycle.pdf" target="_blank" rel="noopener noreferrer">
+              <span class="certificado-emissor">Full Cycle</span>
+              <strong>Containers Deep Dive</strong>
+              <span class="certificado-meta">30h · concluído em jul/2025</span>
+            </a>
+            <a class="certificado reveal" href="static/img/certificados/docker-para-desenvolvimento-fullcycle.pdf" target="_blank" rel="noopener noreferrer">
+              <span class="certificado-emissor">Full Cycle</span>
+              <strong>Docker para desenvolvimento</strong>
+              <span class="certificado-meta">30h · concluído em jul/2025</span>
+            </a>
+            <a class="certificado reveal" href="static/img/certificados/docker-na-pratica-fullcycle.pdf" target="_blank" rel="noopener noreferrer">
+              <span class="certificado-emissor">Full Cycle</span>
+              <strong>Docker na prática</strong>
+              <span class="certificado-meta">30h · concluído em jun/2025</span>
+            </a>
+          </div>
 
-         <article id="apresentacaoFoto" class="daley-0">
-            <img src="static/img/pc.svg" alt="Imagem de um monitor teclado e mao" id="fundo">
-            <!-- <img src="static/img/fundopessoa.png"
-                    alt="Imagem de ilustrativa de mim flutuando no espaço com um efeito de movimento" class="object"> -->
-         </article>
+          <div class="grid-2 formacao-grid">
+            <article class="card reveal">
+              <h3><i class="fa fa-graduation-cap"></i>&nbsp;Formação</h3>
+              <ul class="lista">
+                <li><strong>Bacharel em Sistemas de Informação</strong> — Universidade Salvador (UNIFACS), 2017–2021
+                  · colação de grau em abr/2022</li>
+                <li><strong>Programador Web</strong> — PRONATEC (fev/2014)</li>
+                <li><strong>Fundamentos de TI: Hardware e Software</strong> — Fundação Bradesco (set/2018)</li>
+                <li><strong>Processo de Desenvolvimento de Software</strong> — Fundação Bradesco (set/2018)</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <h3><i class="fa fa-certificate"></i>&nbsp;Outros certificados</h3>
+              <ul class="lista">
+                <li><a href="static/img/certificados/DEV-FRONT-ANGULA.jpg" target="_blank" rel="noopener noreferrer">Bootcamp Desenvolvedor Front-end
+                    Angular</a> — Digital Innovation
+                  One (jul/2020, 78h)</li>
+                <li><a href="static/img/certificados/DEV-BACK-PHP.jpg" target="_blank" rel="noopener noreferrer">Bootcamp Desenvolvedor Back-end PHP</a> —
+                  Digital Innovation One
+                  (jun/2020, 77h)</li>
+                <li><a href="static/img/certificados/SCRUM.jpg" target="_blank" rel="noopener noreferrer">Projetos ágeis com SCRUM</a> — Digital Innovation One
+                  (jun/2020, 2h)
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="sobre">
-         <section id="sobreMim">
-            <article id="sobreFoto" class="daley-1">
-               <img src="/static/img/adelmo.png" alt="uma foto de mim com mascara preta e camisa branca.">
-            </article>
-            <article id="sobreTexto">
-               <h3>Sobre mim</h3>
-               <p class="daley-l1">
-                  Meu nome é Adelmo Menezes, nasci em 1995 e sou um entusiasta da programação e tecnologia com base no Brasil, especificamente em São
-                  Francisco do Conde, Bahia.
-               </p>
-               <p class="daley-l2">
-                  Experiência Profissional:
-                  Atualmente, trabalho na empresa i9 Software, onde atuo como Software Developer. Minha jornada profissional começou em
-                  2019, quando tive a oportunidade de ingressar no mundo da programação como estagiário em uma startup. Desde então, venho me
-                  dedicando intensamente aos estudos.
-               </p>
-               <p class="daley-l3">
-                  <br />
-                  Educação:
-                  Iniciei minha formação acadêmica em 2017, quando ingressei no curso de Sistemas de Informação na universidade. Essa jornada
-                  acadêmica tem sido fundamental para o desenvolvimento das minhas competências na área de tecnologia.
-               </p>
-               <p class="daley-l4">
-                  <br />
-                  Tecnologias:
-                  Tenho um forte interesse em aprender novas tecnologias e venho me dedicando a aprimorar minhas habilidades em áreas como ReactJS e
-                  Node.js.
-               </p>
-               <p class="daley-l4">
-                  <br />
-                  Essas experiências e aprendizados têm me permitido crescer como profissional da área de tecnologia, e estou ansioso para continuar
-                  essa jornada emocionante, enfrentando novos desafios e expandindo meu conhecimento.
-               </p>
-               <br>
-               <span class="d-flex daley-0">
-                  <a href="https://www.linkedin.com/in/adelmomenezes/" target="_blank">
-                     <i style="font-size: 22px" class="fa fa-linkedin"></i>&nbsp;Linkedin
-                  </a>
-
-                  <a href="https://github.com/adelmomenezes123" target="_blank">
-                     <i style="font-size: 22px" class="fa fa-github"></i>&nbsp;GitHub
-                  </a>
-               </span>
-            </article>
-         </section>
+      <!-- 8. Contato -->
+      <section id="contato" class="section section-alt">
+        <div class="container contato">
+          <h2 class="section-titulo">Contato</h2>
+          <p class="section-subtitulo">Aberto a conversas sobre oportunidades em desenvolvimento.</p>
+          <div class="links-sociais reveal">
+            <a class="btn btn-whatsapp" href="https://api.whatsapp.com/send?phone=5571983449654" target="_blank" rel="noopener noreferrer"><i
+                class="fa fa-whatsapp"></i>&nbsp;WhatsApp</a>
+            <a class="btn" href="https://www.linkedin.com/in/adelmomenezes/" target="_blank" rel="noopener noreferrer"><i
+                class="fa fa-linkedin"></i>&nbsp;LinkedIn</a>
+            <a class="btn" href="https://github.com/adelmomenezes123" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"></i>&nbsp;GitHub</a>
+          </div>
+        </div>
       </section>
 
-      <section id="projetos">
-         <h2>Projetos</h2>
-         <article class="daley-l2">
-            <div id="proj">
-               <img src id="fotoProjeto">
-               <h2 id="tituloProjeto"></h2>
-               <h3 class="desc">Descrição</h3>
-               <p id="descricaoProjeto" class="daley-1">🏬</p>
-               <span class="rodape">
-                  <h3>Tecnologias</h3>
-                  <span class="tech"></span>
-                  <span class="botoes-projetos">
-                     <a target="_blank" id="gitProjeto">
-                        <button class="aovivo-button"><i class="fa fa-github"></i> github</button>
-                     </a>
-                     <a target="_blank" id="linkProjeto">
-                        <button class="aovivo-button" style="background-color: #32b132;"><i class="fa fa-link"></i>
-                           website</button>
-                     </a>
-                  </span>
-               </span>
-            </div>
-         </section>
+      <button class="scrollTop" aria-label="Voltar ao topo"><i class="fa fa-chevron-up"></i></button>
+    </main>
 
-         <section id="meusConhecimentos">
-            <h2 id="textSkill">Experiências</h2>
-            <div>
-               <article class="typescript">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/typescript/typescript.png"
-                     alt="Logo do TypeScript" class="imageIcone">
-                  <h2>TypeScript</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:70%" class="nivelConhecimento"></span></div> -->
-               </article>
+    <footer>
+      <p>© 2026 Adelmo Menezes</p>
+    </footer>
 
-               <article class="js">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/javascript/javascript.png"
-                     alt="Logo do JavaScript" class="imageIcone">
-                  <h2>JavaScript</h2>
-                  <p>2019 Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:50%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="js">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png"
-                     alt="Logo do NodeJs" class="imageIcone">
-                  <h2>NodeJS</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:50%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="js">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongodb/mongodb.png"
-                     alt="Logo do Mongo" class="imageIcone">
-                  <h2>MongoDB</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:50%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="js">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/postgresql/postgresql.png"
-                     alt="Logo do postgresql" class="imageIcone">
-                  <h2>PostgreSQL</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:50%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="js">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/jquery/jquery.png"
-                     alt="Logo do Jquery" class="imageIcone">
-                  <h2>Jquery</h2>
-                  <p>2020 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:50%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="js">
-                  <img src="/static/img/handle.png" alt="Logo do handlebars" class="imageIcone">
-                  <h2>Handlebars</h2>
-                  <p>2020 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:70%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="reactjs">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/react/react.png"
-                     alt="Logo do ReactJS" class="imageIcone">
-                  <h2>ReactJS</h2>
-                  <p>Apenas estudo</p>
-                  <div class="estrelaConhecimento"><span style="width:30%" class="nivelConhecimento"></span></div>
-               </article>
-
-               <article class="htmlecss">
-                  <img src="static/img/logoHTMLeCSS.png" alt="Logo do HTML e CSS" class="imageIcones">
-                  <h2>HTML e CSS</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:90%" class="nivelConhecimento"></span>
-                </div> -->
-               </article>
-
-               <article class="bootstrap">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/bootstrap/bootstrap.png"
-                     alt="Logo do Bootstrap" class="imageIcone">
-                  <h2>Bootstrap</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:80%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-               <article class="typescript">
-                  <img
-                     src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/git/git.png"
-                     alt="Logo Git" class="imageIcone">
-                  <h2>Git</h2>
-                  <p>2019 - Atualmente</p>
-                  <!-- <div class="estrelaConhecimento"><span style="width:90%" class="nivelConhecimento"></span></div> -->
-               </article>
-
-            </div>
-         </section>
-
-         <div id="stop" class="scrollTop" style="opacity: 1;">
-            <span>
-               <a href><i class="fa fa-chevron-up"></i></a>
-            </span>
-         </div>
-      </main>
-
-      <!--JQuery para o menu e scroll-->
-      <script src="https://code.jquery.com/jquery-3.5.0.min.js"></script>
-      <!--Meus Scritps-->
-      <script src="https://unpkg.com/scrollreveal"></script>
-
-      <script src="./static/js/partis/script.js"></script>
-      <script src="./static/js/partis/projeto.js"></script>
-
-      <!-- JavaScript Bundle with Popper -->
-      <!-- JavaScript Bundle with Popper -->
-   </body>
+    <script src="https://unpkg.com/scrollreveal@4"></script>
+    <script src="static/js/partis/projeto.js"></script>
+    <script src="static/js/partis/script.js"></script>
+  </body>
 
 </html>

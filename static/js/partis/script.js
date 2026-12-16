@@ -1,129 +1,51 @@
-$(document).ready(function () {
-  //Animação menu responsivo
-  $('.btn-menu, .btn-close').on('click', function () {
-    $('.menu').slideToggle('slow');
-  });
+(() => {
+  const body = document.body;
+  const menu = document.querySelector(".menu");
 
-  $('nav ul li').click(function () {
-    $('.menu').hide();
-  });
+  // Menu responsivo
+  const fecharMenu = () => menu.classList.remove("aberto");
+  document.querySelector(".btn-menu").addEventListener("click", () => menu.classList.add("aberto"));
+  document.querySelector(".btn-close").addEventListener("click", fecharMenu);
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", fecharMenu));
 
-  //Scroll menu
-  $('nav a[href^="#"]').on('click', function (e) {
-    e.preventDefault();
-    var id = $(this).attr('href'),
-      targetOffset = $(id).offset().top;
+  // Botão "voltar ao topo"
+  const scrollTop = document.querySelector(".scrollTop");
+  const atualizarScrollTop = () => scrollTop.classList.toggle("visivel", window.scrollY > 500);
+  window.addEventListener("scroll", atualizarScrollTop, { passive: true });
+  atualizarScrollTop();
+  scrollTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    $('html, body').animate(
-      {
-        scrollTop: targetOffset,
-      },
-      1000
-    );
-  });
+  // Máquina de escrever
+  const typeWrite = (elemento) => {
+    const letras = elemento.textContent.split("");
+    elemento.textContent = "";
+    letras.forEach((letra, i) => {
+      setTimeout(() => {
+        elemento.textContent += letra;
+      }, 80 * i);
+    });
+  };
+  const titulo = document.querySelector(".maquina-escrever");
+  if (titulo) typeWrite(titulo);
 
-  //Scroll top
-  var scrollTop = $('.scrollTop');
-  $(window).scroll(function () {
-    var topPos = $(this).scrollTop();
+  // Dark mode: o tema salvo já é aplicado no início do <body> (index.html).
+  // Aqui só tratamos a troca; a visibilidade dos botões é controlada pelo CSS.
+  const definirTema = (modo) => {
+    body.classList.toggle("dark", modo === "dark");
+    localStorage.setItem("dark-mode", modo);
+  };
+  document.querySelector(".dark-button").addEventListener("click", () => definirTema("dark"));
+  document.querySelector(".light-button").addEventListener("click", () => definirTema("light"));
 
-    //quantidade Y que o botão de scroll vai aparecer
-    if (topPos > 500) {
-      $(scrollTop).css('opacity', '1');
-    } else {
-      $(scrollTop).css('opacity', '0');
-    }
-  });
-
-  //Maquina de escrever
-  function typeWrite(elemento) {
-    const textoArray = elemento.innerHTML.split('');
-    elemento.innerHTML = ' ';
-    textoArray.forEach(function (letra, i) {
-
-      setTimeout(function () {
-        elemento.innerHTML += letra;
-      }, 100 * i)
-
+  // Animações de entrada (uma vez só, e respeitando quem prefere menos movimento)
+  const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.ScrollReveal && !reduzirMovimento) {
+    ScrollReveal().reveal(".reveal", {
+      origin: "bottom",
+      distance: "30px",
+      duration: 800,
+      interval: 60,
+      reset: false,
     });
   }
-  const titulo = document.querySelector('.maquina-escrever');
-  typeWrite(titulo);
-
-  //velocidade a animação
-  $(scrollTop).click(function () {
-    $('html, body').animate(
-      {
-        scrollTop: 0,
-      },
-      1300
-    );
-    return false;
-  });
-
-  //Dark Mode
-  var darkMode;
-
-  if (localStorage.getItem('dark-mode')) {
-    darkMode = 'light';
-  } else {
-    darkMode = localStorage.getItem('dark-mode');
-  }
-
-  localStorage.getItem('dark-mode', darkMode);
-
-  if (localStorage.getItem('dark-mode') == 'dark') {
-    $('body').addClass('dark');
-    $('.dark-button').hide();
-    $('.light-button').show();
-  }
-
-
-  $('.dark-button').on('click', function () {
-    $('.dark-button').hide();
-    $('.light-button').show();
-    $('body').addClass('dark');
-    localStorage.setItem('dark-mode', 'dark');
-  });
-
-  $('.light-button').on('click', function () {
-    $('.light-button').hide();
-    $('.dark-button').show();
-    $('body').removeClass('dark');
-    localStorage.setItem('dark-mode', 'light');
-  });
-
-
-  //Revelar animação
-  const sr = ScrollReveal({
-    origin: 'top',
-    distance: '50px',
-    duration: 2000,
-    reset: true
-  });
-
-  //Home delay
-  sr.reveal('.button', { delay: 100 })
-
-  //Slide
-  sr.reveal('.daley-0', { delay: 0 })
-  sr.reveal('.daley-1', { delay: 100 })
-  sr.reveal('.daley-2', { delay: 200 })
-  sr.reveal('.daley-3', { delay: 300 })
-  sr.reveal('.daley-4', { delay: 400 })
-  sr.reveal('.daley-5', { delay: 500 })
-
-  const rs = ScrollReveal({
-    origin: 'left',
-    distance: '50px',
-    duration: 2000,
-    reset: true
-  });
-
-  rs.reveal('.daley-l1', { delay: 300 })
-  rs.reveal('.daley-l2', { delay: 300 })
-  rs.reveal('.daley-l3', { delay: 300 })
-  rs.reveal('.daley-l4', { delay: 400 })
-
-
-})
+})();

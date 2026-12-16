@@ -1,255 +1,312 @@
+/**
+ * Projetos de estudo.
+ * categoria: "estudo"  -> card completo na seção "Estudos"
+ *            "inicial" -> item compacto na lista "Estudos iniciais"
+ */
+const ICONES = {
+  html: "static/img/techs/html.svg",
+  css: "static/img/techs/css.svg",
+  js: "static/img/techs/js.svg",
+  sass: "static/img/techs/sass.svg",
+  react: "static/img/techs/reactjs.svg",
+  next: "static/img/techs/next-js.svg",
+  material: "static/img/techs/material.svg",
+  typescript: "static/img/techs/typescript.png",
+  handlebars: "static/img/handle.png",
+  node: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png",
+  mongodb: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongodb/mongodb.png",
+};
+
+const NOMES_TECH = {
+  html: "HTML",
+  css: "CSS",
+  js: "JavaScript",
+  sass: "SASS",
+  react: "ReactJS",
+  next: "Next.js",
+  material: "Material UI",
+  typescript: "TypeScript",
+  handlebars: "Handlebars",
+  node: "Node.js",
+  mongodb: "MongoDB",
+};
+
 const dados = [
   {
-    id: 0,
-    title: "Z-FLIX",
-    img: "static/img/projetos/zflix.png",
-    info: `Clone da Netflix, consumindo API do site TheMoviedatabase.org, Projeto feito a partir de uma live no youtube ministrada pelo canal: Bonieky Lacerda. `,
-    link1: "/static/img/techs/reactjs.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/sass.svg",
-    link_projeto: "https://z-flix.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/z-flix/blob/master/README.md",
-  },
-  {
     id: 1,
-    title: "Get-Mecânico TCC",
-    img: "/static/img/projetos/get-mecanico.jpeg",
-    info: `TCC. Trabalho de Conclusão de Curso. 
-    Você pode se cadastrar como usuario, pesquisar mecânicos e solicitar orçamentos.
-    Ou você pode se cadastrar como mecânico e aceita as chamadas de servios de um usuario.`,
-    link1: "/static/img/handle.png",
-    link2: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png",
-    link3: "/static/img/techs/typescript.png",
-    link_projeto: "http://getmecanico.herokuapp.com//",
+    categoria: "estudo",
+    title: "Get-Mecânico (TCC)",
+    img: "static/img/projetos/get-mecanico.jpeg",
+    info: "Trabalho de Conclusão de Curso. O usuário se cadastra, pesquisa mecânicos e solicita orçamentos; o mecânico se cadastra e aceita chamados de serviço.",
+    techs: ["node", "typescript", "handlebars"],
+    link_projeto: null,
+    nota: "Projeto original hospedado no Heroku (descontinuado).",
     github: "https://github.com/AdelmoMenezes123/getmecanico/blob/master/README.md",
   },
   {
     id: 2,
-    title: "User Manager",
-    img: "/static/img/projetos/user-manager.png",
-    info: "Projeto desenvolvido no curso online de JavaScript da Hcode Treinamentos.",
-    link1: "/static/img/techs/html.png",
-    link2: "/static/img/techs/js.svg",
-    link3: "/static/img/techs/css.svg",
-    link_projeto: "https://user-manager-six.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/user-manager/blob/master/README.md",
+    categoria: "estudo",
+    title: "Z-Flix",
+    img: "static/img/projetos/zflix.png",
+    info: "Interface inspirada na Netflix consumindo a API do TheMovieDatabase.org. Desenvolvido a partir de uma live do canal Bonieky Lacerda.",
+    techs: ["react", "css", "sass"],
+    link_projeto: "https://z-flix.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/z-flix/blob/master/README.md",
   },
   {
     id: 3,
-    title: "Board - Tarefas",
+    categoria: "estudo",
+    title: "Board — Tarefas",
     img: "static/img/projetos/board.png",
-    info: `Projeto de estudo, criando lista de tarefas, login com github e paypal develop`,
-    link1: "/static/img/techs/next-js.svg",
-    link2: "/static/img/techs/sass.svg",
-    link3: "/static/img/techs/js.svg",
+    info: "Lista de tarefas com login via GitHub e integração com o ambiente de desenvolvimento do PayPal.",
+    techs: ["next", "sass", "js"],
     link_projeto: "https://board01.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/board01/blob/master/README.md",
   },
   {
     id: 4,
-    title: "Proffy-rocktseat",
+    categoria: "estudo",
+    title: "Nerd-Folio",
+    img: "static/img/projetos/nerdfolio.jpeg",
+    info: "Bloco de notas pessoal para registrar o status de atividades recentes do mundo \"nerd\".",
+    techs: ["node", "mongodb", "handlebars"],
+    link_projeto: null,
+    nota: "Projeto original hospedado no Heroku (descontinuado).",
+    github: "https://github.com/AdelmoMenezes123/note-app/blob/master/README.md",
+  },
+  {
+    id: 5,
+    categoria: "estudo",
+    title: "User Manager",
+    img: "static/img/projetos/user-manager.png",
+    info: "Gerenciador de usuários desenvolvido no curso de JavaScript da Hcode Treinamentos.",
+    techs: ["html", "js", "css"],
+    link_projeto: "https://user-manager-six.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/user-manager/blob/master/README.md",
+  },
+  {
+    id: 6,
+    categoria: "estudo",
+    title: "Proffy",
     img: "static/img/projetos/proffy.png",
-    info: "Semana Next Level Week 2, OmniStack, envento promovido pela Rocketseat. Foi usado tecnologias como:",
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
+    info: "Desenvolvido na Next Level Week 2 (OmniStack), evento promovido pela Rocketseat.",
+    techs: ["html", "css", "js"],
     link_projeto: "https://proffy-rocktseat.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/Proffy-Rocktseat/blob/master/README.md",
   },
   {
-    id: 5,
+    id: 7,
+    categoria: "estudo",
     title: "Move Body",
     img: "static/img/projetos/movebody2.png",
-    info: "Semana Next Level Week 4, OmniStack, envento promovido pela Rocketseat. Foi usado tecnologias como:",
-    link1: "/static/img/techs/reactjs.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
+    info: "Desenvolvido na Next Level Week 4 (OmniStack), evento promovido pela Rocketseat.",
+    techs: ["react", "css", "js"],
     link_projeto: "https://movebody.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/movebody/blob/master/README.md",
   },
   {
-    id: 6,
-    title: "Nerd-Folio",
-    img: "static/img/projetos/nerdfolio.jpeg",
-    info: 'Bloco de notas Pessoal para você armazenar status de atividades recente, no mundo "NERD"',
-    link1: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongodb/mongodb.png",
-    link2: "/static/img/handle.png",
-    link3: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png",
-    link_projeto: "https://nerdfolio.herokuapp.com/",
-    github: "https://github.com/AdelmoMenezes123/note-app/blob/master/README.md",
-  },
-  {
-    id: 7,
+    id: 8,
+    categoria: "estudo",
     title: "Calculadora VPL",
     img: "static/img/projetos/calcula-vpl.jpeg",
-    info: " Trabalho de faculdade para a materia - Gest. Financeira - Calculadora VPL",
-    link1: "/static/img/techs/reactjs.svg",
-    link2: "/static/img/techs/material.svg",
-    link3: "/static/img/techs/css.svg",
+    info: "Trabalho da disciplina de Gestão Financeira: cálculo de Valor Presente Líquido.",
+    techs: ["react", "material", "css"],
     link_projeto: "https://trabalho-calculadora-vpl.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/trabalho-calculadora-vpl/blob/master/README.md",
   },
   {
-    id: 8,
-    title: "IMC com react",
+    id: 9,
+    categoria: "estudo",
+    title: "IMC com React",
     img: "static/img/projetos/imc-react.png",
-    info: "Projeto de estudo, para aperfeiçoar meus conhecimentos em react",
-    link1: "/static/img/techs/reactjs.svg",
-    link2: "/static/img/techs/material.svg",
-    link3: "/static/img/techs/sass.svg",
+    info: "Calculadora de IMC para praticar React.",
+    techs: ["react", "material", "sass"],
     link_projeto: "https://imc-three.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/imc/blob/master/README.md",
   },
   {
-    id: 9,
-    title: "Pizzaria",
-    img: "static/img/projetos/pizza.jpeg",
-    info: " Projeto feito a partir de uma live no youtube ministrada pelo canal: Bonieky Lacerda.",
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://pizzaria-eight.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/pizzaria/blob/master/README.md",
-  },
-  {
     id: 10,
-    title: "Gerador de senha",
-    img: "/static/img/projetos/gerador-de-senha.jpeg",
-    info: `Projeto de estudo, para treinar meus conhecimentos em HTML, CSS e JS`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://gerador-de-senha-psi.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/gerador-de-senha",
-  },
-  {
-    id: 11,
-    title: "Repous Github",
+    categoria: "estudo",
+    title: "Repous GitHub",
     img: "static/img/projetos/repous-github.png",
-    info: `Projeto de estudo, para aperfeiçoar meus conhecimentos em React/styled-components`,
-    link1: "/static/img/techs/reactjs.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
+    info: "Projeto para praticar React e styled-components.",
+    techs: ["react", "css", "js"],
     link_projeto: "https://repous-github.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/repous-github/blob/master/README.md",
   },
   {
-    id: 12,
-    title: "Templete-clone-Awax",
-    img: "static/img/projetos/templete-awax.png",
-    info: "Projeto de estudo, para aperfeiçoar meus conhecimentos em CSS/Flex-box",
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://templete-awax.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/templete-awax/blob/master/README.md",
-  },
-  {
-    id: 13,
-    title: "Templete-Flexbox",
-    img: "static/img/projetos/templete-flexbox.png",
-    info: `Projeto de estudo, para aperfeiçoar meus conhecimentos em CSS/Flex-box`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://templete-flex.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/templete-flex/blob/master/README.md",
-  },
-  {
-    id: 14,
-    title: "Template Getmecanico",
-    img: "static/img/projetos/template-get-mecanico.png",
-    info: `Projeto de estudo, para aperfeiçoar meus conhecimentos em CSS/Flex-box`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://template-getmecanico.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/template-getmecanico/blob/master/README.md",
-  },
-  {
-    id: 15,
-    title: "DesenFlix",
-    img: "static/img/projetos/desenflix.png",
-    info: "Desenflix, desenhos, series, animes e filmes, Projeto pessoal criado para aperfeiçoar meus conhecimentos em tecnologias como:",
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://desen-flix.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/DesenFlix/blob/master/README.md",
-  },
-  {
-    id: 16,
+    id: 11,
+    categoria: "estudo",
     title: "Expense Control",
     img: "static/img/projetos/expense-control.png",
-    info: `Sistema criado para controlar suas transações, 
-						onde você coloca sua receita e dispesa e o sistema calcula os valores.`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
+    info: "Controle de transações: o usuário registra receitas e despesas e o sistema calcula o saldo.",
+    techs: ["html", "css", "js"],
     link_projeto: "https://expense-control-nu.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/expense-control",
   },
   {
-    id: 17,
-    title: "Calculadora",
-    img: "static/img/projetos/calculadora.jpeg",
-    info: `Calculadora desenvolvida como exemplo
-						do Curso Completo de JavaScript na Udemy.com ministrada pela equipe Hcode Treinamento`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
-    link_projeto: "https://calculadora-plum.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/calculadora/blob/master/README.md",
+    id: 12,
+    categoria: "estudo",
+    title: "DesenFlix",
+    img: "static/img/projetos/desenflix.png",
+    info: "Desenhos, séries, animes e filmes — projeto pessoal para praticar HTML, CSS e JavaScript.",
+    techs: ["html", "css", "js"],
+    link_projeto: "https://desen-flix.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/DesenFlix/blob/master/README.md",
   },
   {
-    id: 18,
-    title: "Jogo da velha",
-    img: "static/img/projetos/jogo-da-velha.png",
-    info: `Projeto faculdade, feito para matéria de Processos Decisórios e Sistemas de Apoio a Decisão.
-    Você pode bloquear alguns campos, pode jogar aleatório, e para pontuar,
-    você tem que acerta duas sequências de 3 casas`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
+    id: 13,
+    categoria: "estudo",
+    title: "Pizzaria",
+    img: "static/img/projetos/pizza.jpeg",
+    info: "Desenvolvido a partir de uma live do canal Bonieky Lacerda.",
+    techs: ["html", "css", "js"],
+    link_projeto: "https://pizzaria-eight.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/pizzaria/blob/master/README.md",
+  },
+  {
+    id: 14,
+    categoria: "estudo",
+    title: "Template Awax",
+    img: "static/img/projetos/templete-awax.png",
+    info: "Reprodução de template para praticar CSS e Flexbox.",
+    techs: ["html", "css", "js"],
+    link_projeto: "https://templete-awax.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/templete-awax/blob/master/README.md",
+  },
+  {
+    id: 15,
+    categoria: "estudo",
+    title: "Template Flexbox",
+    img: "static/img/projetos/templete-flexbox.png",
+    info: "Layout para praticar CSS e Flexbox.",
+    techs: ["html", "css", "js"],
+    link_projeto: "https://templete-flex.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/templete-flex/blob/master/README.md",
+  },
+  {
+    id: 16,
+    categoria: "estudo",
+    title: "Template Get-Mecânico",
+    img: "static/img/projetos/template-get-mecanico.png",
+    info: "Template do Get-Mecânico, para praticar CSS e Flexbox.",
+    techs: ["html", "css", "js"],
+    link_projeto: "https://template-getmecanico.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/template-getmecanico/blob/master/README.md",
+  },
+  {
+    id: 17,
+    categoria: "inicial",
+    title: "Jogo da Velha",
+    info: "Trabalho da disciplina Processos Decisórios e Sistemas de Apoio à Decisão.",
     link_projeto: "https://jogo-da-velha-sexta.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/jogo-da-velha-sexta/blob/master/README.md",
   },
   {
     id: 18,
+    categoria: "inicial",
+    title: "Calculadora",
+    info: "Exemplo do Curso Completo de JavaScript (Hcode Treinamentos).",
+    link_projeto: "https://calculadora-plum.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/calculadora/blob/master/README.md",
+  },
+  {
+    id: 19,
+    categoria: "inicial",
+    title: "Gerador de Senha",
+    info: "HTML, CSS e JavaScript.",
+    link_projeto: "https://gerador-de-senha-psi.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/gerador-de-senha",
+  },
+  {
+    id: 20,
+    categoria: "inicial",
     title: "Ping Pong",
-    img: "/static/img/projetos/ping-pong.jpeg",
-    info: `Projeto de estudo, para treinar meus conhecimentos em HTML, CSS e JS`,
-    link1: "/static/img/techs/html.svg",
-    link2: "/static/img/techs/css.svg",
-    link3: "/static/img/techs/js.svg",
+    info: "HTML, CSS e JavaScript.",
     link_projeto: "https://ping-pong-topaz.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/ping-pong",
   },
 ];
 
-const tech = document.querySelector(".tech");
-const img1 = document.createElement("img");
-const img2 = document.createElement("img");
-const img3 = document.createElement("img");
-
-const view = () => {
-  dados.map((date, index) => {
-    $("#fotoProjeto").attr("src", date.img);
-    $("#tituloProjeto").text(date.title);
-    $("#descricaoProjeto").text(date.info);
-    $("#gitProjeto").attr("href", date.github);
-    $("#linkProjeto").attr("href", date.link_projeto);
-
-    img1.src = date.link1;
-    img2.src = date.link2;
-    img3.src = date.link3;
-    tech.appendChild(img1);
-    tech.appendChild(img2);
-    tech.appendChild(img3);
-
-    $("#proj").clone().appendTo("#projetos article");
-  });
-  $("#proj").remove();
+const criarLink = (href, texto) => {
+  const a = document.createElement("a");
+  a.href = href;
+  a.textContent = texto;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
 };
 
-view();
+const renderEstudos = () => {
+  const container = document.querySelector("#lista-estudos");
+  const template = document.querySelector("#template-projeto");
+  if (!container || !template) return;
+
+  dados
+    .filter((p) => p.categoria === "estudo")
+    .forEach((projeto) => {
+      const card = template.content.firstElementChild.cloneNode(true);
+
+      const foto = card.querySelector(".projeto-foto");
+      foto.src = projeto.img;
+      foto.alt = `Captura de tela do projeto ${projeto.title}`;
+      foto.loading = "lazy";
+
+      card.querySelector(".projeto-titulo").textContent = projeto.title;
+      card.querySelector(".projeto-descricao").textContent = projeto.info;
+      card.querySelector(".projeto-github").href = projeto.github;
+      const link = card.querySelector(".projeto-link");
+      if (projeto.link_projeto) {
+        link.href = projeto.link_projeto;
+      } else {
+        link.remove();
+      }
+
+      const nota = card.querySelector(".projeto-nota");
+      if (projeto.nota) {
+        nota.textContent = projeto.nota;
+      } else {
+        nota.remove();
+      }
+
+      const techs = card.querySelector(".projeto-techs");
+      projeto.techs.forEach((chave) => {
+        const img = document.createElement("img");
+        img.src = ICONES[chave];
+        img.alt = NOMES_TECH[chave];
+        img.title = NOMES_TECH[chave];
+        img.loading = "lazy";
+        techs.appendChild(img);
+      });
+
+      container.appendChild(card);
+    });
+};
+
+const renderEstudosIniciais = () => {
+  const lista = document.querySelector("#lista-estudos-iniciais");
+  if (!lista) return;
+
+  dados
+    .filter((p) => p.categoria === "inicial")
+    .forEach((projeto) => {
+      const li = document.createElement("li");
+      const titulo = document.createElement("strong");
+      titulo.textContent = projeto.title;
+
+      const info = document.createElement("span");
+      info.textContent = ` — ${projeto.info} `;
+
+      li.append(
+        titulo,
+        info,
+        criarLink(projeto.link_projeto, "website"),
+        " · ",
+        criarLink(projeto.github, "github")
+      );
+      lista.appendChild(li);
+    });
+};
+
+renderEstudos();
+renderEstudosIniciais();
