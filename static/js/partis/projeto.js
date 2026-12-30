@@ -15,6 +15,7 @@ const ICONES = {
   handlebars: "static/img/handle.png",
   node: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png",
   mongodb: "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongodb/mongodb.png",
+  supabase: "https://cdn.simpleicons.org/supabase",
 };
 
 const NOMES_TECH = {
@@ -29,9 +30,20 @@ const NOMES_TECH = {
   handlebars: "Handlebars",
   node: "Node.js",
   mongodb: "MongoDB",
+  supabase: "Supabase",
 };
 
 const dados = [
+  {
+    id: 11,
+    categoria: "estudo",
+    title: "Expense Control",
+    img: "static/img/projetos/expense-control.png",
+    info: "Aplicação web para organizar gastos e identificar onde o dinheiro está escapando. Login e sincronização com Supabase, categorias, forma de pagamento, controle de parcelas e painel de gargalo de gastos.",
+    techs: ["html", "css", "js", "supabase"],
+    link_projeto: "https://expense-control-nu.vercel.app/",
+    github: "https://github.com/AdelmoMenezes123/expense-control",
+  },
   {
     id: 1,
     categoria: "estudo",
@@ -133,16 +145,6 @@ const dados = [
     techs: ["react", "css", "js"],
     link_projeto: "https://repous-github.vercel.app/",
     github: "https://github.com/AdelmoMenezes123/repous-github/blob/master/README.md",
-  },
-  {
-    id: 11,
-    categoria: "estudo",
-    title: "Expense Control",
-    img: "static/img/projetos/expense-control.png",
-    info: "Controle de transações: o usuário registra receitas e despesas e o sistema calcula o saldo.",
-    techs: ["html", "css", "js"],
-    link_projeto: "https://expense-control-nu.vercel.app/",
-    github: "https://github.com/AdelmoMenezes123/expense-control",
   },
   {
     id: 12,
